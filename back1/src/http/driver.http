@@ -1,0 +1,76 @@
+@baseUrl = http://localhost:4000
+@token = 
+
+### Obtener todos los conductores
+GET {{baseUrl}}/api/drivers
+Authorization: Bearer {{token}}
+
+###
+
+### Crear un conductor
+POST {{baseUrl}}/api/drivers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Juan ksjdkahd",
+  "document": "123988",
+  "phone": "555-1234",
+  "email": "juan.ksjdkahd@example.com",
+  "address": "Av. Principal 123",
+  "typeLicence": "B",
+  "licenceExpiry": "2026-01-01",
+  "experienceYears": 5,
+  "status": "ACTIVO",
+  "assignedBusId": 3,
+  "photoUrl": "https://example.com/photo.jpg"
+}
+
+###
+
+### Obtener conductor por ID
+GET {{baseUrl}}/api/drivers/11
+Authorization: Bearer {{token}}
+
+###
+
+### Actualizar un conductor
+PUT {{baseUrl}}/api/drivers/11
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Juan Perez",
+  "document": "12988",
+  "phone": "555-5678",
+  "email": "juan.ksjdkahd@example.com",
+  "address": "Av. Actualizada 456",
+  "typeLicence": "B",
+  "licenceExpiry": "2026-06-01",
+  "experienceYears": 6,
+  "status": "ACTIVO",
+  "assignedBusId": 2,
+  "photoUrl": "https://example.com/photo.jpg"
+}
+
+###
+
+### Eliminar un conductor físicamente
+DELETE {{baseUrl}}/api/drivers/10
+Authorization: Bearer {{token}}
+
+###
+
+### Eliminar un conductor lógicamente
+PATCH {{baseUrl}}/api/drivers/10/deactivate
+Authorization: Bearer {{token}}
+
+### Cambio de contraseña 
+POST {{baseUrl}}/api/auth/users/reset-password
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "currentPassword": "664",
+  "newPassword": "6640"
+}

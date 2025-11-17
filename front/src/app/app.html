@@ -1,0 +1,31 @@
+<ng-container *ngIf="authService.isLoggedIn(); else authRoutes">
+  <main class="flex min-h-screen overflow-hidden">
+    <aside class="flex min-h-screen flex-col text-blue-400">
+      <app-aside
+        [collapsed]="menuCollapsed()"
+        (collapsedChange)="menuCollapsed.set($event)">
+      </app-aside>
+    </aside>
+
+    <div class="flex flex-1 flex-col min-h-screen">
+      <header class="w-full pt-0">
+        <app-header
+          [collapsed]="menuCollapsed()"
+          (toggleMenu)="toggleMenu()">
+        </app-header>
+      </header>
+
+      <section class="flex-1 overflow-auto px-2 md:px-4 ">
+        <router-outlet />
+      </section>
+
+      <footer class="h-20 flex items-center justify-center font-bold text-blue-600">
+        <app-footer></app-footer>
+      </footer>
+    </div>
+  </main>
+</ng-container>
+
+<ng-template #authRoutes>
+  <router-outlet />
+</ng-template>

@@ -1,0 +1,91 @@
+@baseUrl = http://localhost:4000
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NywiaWF0IjoxNzYzMjY5OTIxLCJleHAiOjE3NjMyNzExMjF9.4eTn13c51wi9C8l49F-u9cxnTb10e2lOJl25cE3bfKY
+
+### ================== ESTUDIANTES ==================
+
+### Obtener todos los estudiantes
+GET {{baseUrl}}/api/students
+Authorization: Bearer {{token}}
+
+###
+
+### Crear un estudiante
+POST {{baseUrl}}/api/students
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Carlos",
+  "lastName": "Jimenez",
+  "document": "98769643",
+  "guardianId": 2,
+  "grade": 5,
+  "birthdate": "2014-04-21",
+  "address": "Av. Los Cedros 123",
+  "phone": "555-2222",
+  "guardianPhone": "555-8888",
+  "email": "carlos.Jimern@example.com",
+  "status": "ACTIVO",
+  "allergies": ["Maní"],
+  "emergencyContact": {
+    "name": "Ana Gomez",
+    "phone": "555-3333",
+    "relationship": "Madre"
+  }
+}
+
+###
+
+### Obtener estudiante por ID
+GET {{baseUrl}}/api/students/1
+Authorization: Bearer {{token}}
+
+###
+
+### Actualizar un estudiante
+PUT {{baseUrl}}/api/students/24
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Carlos",
+  "lastName": "Gomez",
+  "document": "9876543",
+  "guardianId": 2,
+  "grade": 6,
+  "birthdate": "2014-04-21",
+  "address": "Av. Los Cedros 999",
+  "phone": "555-2222",
+  "guardianPhone": "555-8888",
+  "email": "carlos.gomez@example.com",
+  "status": "ACTIVO",
+  "allergies": ["mani", "gluten", "lactosa"],
+  "emergencyContact": {
+    "name": "Ana Gomez",
+    "phone": "555-3333",
+    "relationship": "Madre"
+  }
+}
+
+###
+
+### Eliminar un estudiante físicamente
+DELETE {{baseUrl}}/api/students/1
+Authorization: Bearer {{token}}
+
+###
+
+### Eliminar un estudiante lógicamente
+PATCH {{baseUrl}}/api/students/1/deactivate
+Authorization: Bearer {{token}}
+
+
+### Cambio de contraseña 
+POST {{baseUrl}}/api/auth/users/reset-password
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "currentPassword": "122345678",
+  "newPassword": "12345678"
+}

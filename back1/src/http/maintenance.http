@@ -1,0 +1,64 @@
+@baseUrl = http://localhost:4000
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OSwiaWF0IjoxNzYwNDEzOTQ0LCJleHAiOjE3NjA0MTUxNDR9.hYfP2X9LWhO9L-kpiU30EP2Xb4ww8JeXzopgCvH9Uv4
+
+### ================== MANTENIMIENTOS ==================
+
+### Obtener todos los mantenimientos
+GET {{baseUrl}}/api/maintenances
+Authorization: Bearer {{token}}
+
+###
+
+### Crear un mantenimiento
+POST {{baseUrl}}/api/maintenances
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "busId": 1,
+  "type": "PREVENTIVO",
+  "description": "Cambio de aceite y filtros",
+  "cost": 250.5,
+  "performedAt": "2024-09-10",
+  "nextDueDate": "2025-03-10",
+  "status": "ACTIVO",
+  "mechanic": "Taller Central",
+  "odometer": 125000
+}
+
+###
+
+### Obtener mantenimiento por ID
+GET {{baseUrl}}/api/maintenances/1
+Authorization: Bearer {{token}}
+
+###
+
+### Actualizar un mantenimiento
+PUT {{baseUrl}}/api/maintenances/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "busId": 1,
+  "type": "PREVENTIVO",
+  "description": "Cambio de aceite y filtros",
+  "cost": 260.0,
+  "performedAt": "2024-09-11",
+  "nextDueDate": "2025-03-11",
+  "status": "ACTIVO",
+  "mechanic": "Taller Central",
+  "odometer": 125200
+}
+
+###
+
+### Eliminar un mantenimiento físicamente
+DELETE {{baseUrl}}/api/maintenances/1
+Authorization: Bearer {{token}}
+
+###
+
+### Eliminar un mantenimiento lógicamente
+PATCH {{baseUrl}}/api/maintenances/1/deactivate
+Authorization: Bearer {{token}}

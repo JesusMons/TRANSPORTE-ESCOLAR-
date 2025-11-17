@@ -1,0 +1,56 @@
+@baseUrl = http://localhost:4000
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTEsImlhdCI6MTc2MDQxNTA1NiwiZXhwIjoxNzYwNDE2MjU2fQ.5zVdqGpMhaiH4IjeqZ0mfxuj9rrcLWYdpSLfNx30AfM
+
+### ================== PARADAS ==================
+
+### Obtener todas las paradas
+GET {{baseUrl}}/api/stops
+Authorization: Bearer {{token}}
+
+###
+
+### Crear una parada
+POST {{baseUrl}}/api/stops
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Parada Central",
+  "direction": "Av. Libertad 100",
+  "orderHint": 1,
+  "landmark": "Frente al parque",
+  "status": "ACTIVO"
+}
+
+###
+
+### Obtener parada por ID
+GET {{baseUrl}}/api/stops/1
+Authorization: Bearer {{token}}
+
+###
+
+### Actualizar una parada
+PUT {{baseUrl}}/api/stops/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Parada Central Actualizada",
+  "direction": "Av. Libertad 102",
+  "orderHint": 2,
+  "landmark": "Frente al parque",
+  "status": "ACTIVO"
+}
+
+###
+
+### Eliminar una parada físicamente
+DELETE {{baseUrl}}/api/stops/1
+Authorization: Bearer {{token}}
+
+###
+
+### Eliminar una parada lógicamente
+PATCH {{baseUrl}}/api/stops/1/deactivate
+Authorization: Bearer {{token}}

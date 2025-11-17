@@ -1,0 +1,126 @@
+<div class="card p-6 md:p-8 w-full max-w-5xl mx-auto">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+    <div>
+      <p class="text-sm text-gray-500 mb-1">Registro de conductor</p>
+      <h2 class="text-2xl font-bold text-blue-600 m-0">Crear conductor</h2>
+    </div>
+    <button
+      pButton
+      type="button"
+      class="p-button p-component p-button-text text-sm"
+      (click)="cancel()"
+    >
+      Volver al listado
+    </button>
+  </div>
+
+  <form [formGroup]="driverForm" (ngSubmit)="onSubmit()" class="space-y-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Nombre *</label>
+        <input
+          type="text"
+          formControlName="name"
+          class="border rounded-md px-3 py-2 text-sm"
+          placeholder="Nombre completo"
+        />
+        <small class="text-red-500" *ngIf="f['name'].touched && f['name'].invalid">El nombre es obligatorio</small>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Documento *</label>
+        <input
+          type="text"
+          formControlName="document"
+          class="border rounded-md px-3 py-2 text-sm"
+          placeholder="Documento"
+        />
+        <small class="text-red-500" *ngIf="f['document'].touched && f['document'].invalid">El documento es obligatorio</small>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Teléfono</label>
+        <input type="text" formControlName="phone" class="border rounded-md px-3 py-2 text-sm" placeholder="Teléfono" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Email</label>
+        <input type="email" formControlName="email" class="border rounded-md px-3 py-2 text-sm" placeholder="Email" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Dirección</label>
+        <input type="text" formControlName="address" class="border rounded-md px-3 py-2 text-sm" placeholder="Dirección" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Tipo de licencia *</label>
+        <select formControlName="typeLicence" class="border rounded-md px-3 py-2 text-sm">
+          <option value="">Seleccione</option>
+          <option *ngFor="let t of licenceTypes" [value]="t">{{ t }}</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Vencimiento licencia</label>
+        <input type="date" formControlName="licenceExpiry" class="border rounded-md px-3 py-2 text-sm" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Años de experiencia</label>
+        <input
+          type="number"
+          formControlName="experienceYears"
+          class="border rounded-md px-3 py-2 text-sm"
+          min="0"
+          placeholder="Ej: 5"
+        />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Bus asignado (ID)</label>
+        <input
+          type="number"
+          formControlName="assignedBusId"
+          class="border rounded-md px-3 py-2 text-sm"
+          min="1"
+          placeholder="ID del bus"
+        />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">URL foto</label>
+        <input type="text" formControlName="photoUrl" class="border rounded-md px-3 py-2 text-sm" placeholder="http://..." />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Estado *</label>
+        <select formControlName="status" class="border rounded-md px-3 py-2 text-sm">
+          <option *ngFor="let status of statusOptions" [value]="status">{{ status }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="flex justify-end gap-3">
+      <button
+        pButton
+        type="button"
+        class="p-button p-component p-button-text"
+        (click)="cancel()"
+        [disabled]="saving"
+      >
+        Cancelar
+      </button>
+      <button
+        pButton
+        type="submit"
+        class="p-button p-component bg-blue-500 hover:bg-blue-600 text-white"
+        [disabled]="saving"
+      >
+        {{ saving ? 'Guardando...' : 'Crear conductor' }}
+      </button>
+    </div>
+  </form>
+</div>
+
+<p-toast></p-toast>

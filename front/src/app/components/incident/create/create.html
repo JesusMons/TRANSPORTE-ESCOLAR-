@@ -1,0 +1,112 @@
+<div class="card p-6 md:p-8 w-full max-w-5xl mx-auto">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+    <div>
+      <p class="text-sm text-gray-500 mb-1">Registro de incidencia</p>
+      <h2 class="text-2xl font-bold text-blue-600 m-0">Crear incidencia</h2>
+    </div>
+    <button
+      pButton
+      type="button"
+      class="p-button p-component p-button-text text-sm"
+      (click)="cancel()"
+    >
+      Volver al listado
+    </button>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Ruta *</label>
+        <select formControlName="routeId" class="border rounded-md px-3 py-2 text-sm">
+          <option [ngValue]="null">Seleccione una ruta</option>
+          <option *ngFor="let r of routes" [ngValue]="r.id">{{ r.name }} ({{ r.id }})</option>
+        </select>
+        <small class="text-red-500" *ngIf="f['routeId'].touched && f['routeId'].invalid">La ruta es obligatoria</small>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Bus *</label>
+        <select formControlName="busId" class="border rounded-md px-3 py-2 text-sm">
+          <option [ngValue]="null">Seleccione un bus</option>
+          <option *ngFor="let b of buses" [ngValue]="b.id">{{ b.plate }} ({{ b.id }})</option>
+        </select>
+        <small class="text-red-500" *ngIf="f['busId'].touched && f['busId'].invalid">El bus es obligatorio</small>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Severidad *</label>
+        <select formControlName="severity" class="border rounded-md px-3 py-2 text-sm">
+          <option *ngFor="let s of severityOptions" [value]="s">{{ s }}</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-1 md:col-span-2 lg:col-span-3">
+        <label class="font-medium text-gray-700">Descripción *</label>
+        <textarea
+          formControlName="description"
+          rows="3"
+          class="border rounded-md px-3 py-2 text-sm"
+          placeholder="Describe la incidencia"
+        ></textarea>
+        <small class="text-red-500" *ngIf="f['description'].touched && f['description'].invalid">La descripción es obligatoria</small>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Reportada *</label>
+        <input type="datetime-local" formControlName="reportedAt" class="border rounded-md px-3 py-2 text-sm" />
+        <small class="text-red-500" *ngIf="f['reportedAt'].touched && f['reportedAt'].invalid">La fecha/hora es obligatoria</small>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Resuelta</label>
+        <input type="datetime-local" formControlName="resolvedAt" class="border rounded-md px-3 py-2 text-sm" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Reportada por *</label>
+        <input type="text" formControlName="reportedBy" class="border rounded-md px-3 py-2 text-sm" placeholder="Nombre" />
+        <small class="text-red-500" *ngIf="f['reportedBy'].touched && f['reportedBy'].invalid">El nombre es obligatorio</small>
+      </div>
+
+      <div class="flex flex-col gap-1 md:col-span-2 lg:col-span-3">
+        <label class="font-medium text-gray-700">Acciones tomadas</label>
+        <textarea
+          formControlName="actionsTaken"
+          rows="2"
+          class="border rounded-md px-3 py-2 text-sm"
+          placeholder="Acciones realizadas"
+        ></textarea>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Estado *</label>
+        <select formControlName="status" class="border rounded-md px-3 py-2 text-sm">
+          <option *ngFor="let s of statusOptions" [value]="s">{{ s }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="flex justify-end gap-3">
+      <button
+        pButton
+        type="button"
+        class="p-button p-component p-button-text"
+        (click)="cancel()"
+        [disabled]="saving"
+      >
+        Cancelar
+      </button>
+      <button
+        pButton
+        type="submit"
+        class="p-button p-component bg-blue-500 hover:bg-blue-600 text-white"
+        [disabled]="saving"
+      >
+        {{ saving ? 'Guardando...' : 'Crear incidencia' }}
+      </button>
+    </div>
+  </form>
+</div>
+
+<p-toast></p-toast>

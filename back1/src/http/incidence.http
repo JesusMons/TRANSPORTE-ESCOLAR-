@@ -1,0 +1,62 @@
+@baseUrl = http://localhost:4000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImlhdCI6MTc2MDQxNDEyNywiZXhwIjoxNzYwNDE1MzI3fQ.R0DdlyIEX_dvibar7e4whMJJ_cmVlpzT4-Vu1sV3L7k
+### ================== INCIDENCIAS ==================
+
+### Obtener todas las incidencias
+GET {{baseUrl}}/api/incidences
+Authorization: Bearer {{token}}
+
+###
+
+### Crear una incidencia
+POST {{baseUrl}}/api/incidences
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "busId": 1,
+  "routeId": 1,
+  "description": "Retraso por tráfico ",
+  "severity": "MEDIA",
+  "status": "ACTIVO",
+  "reportedAt": "2024-09-15T07:30:00Z",
+  "reportedBy": "Operador",
+  "actionsTaken": "Se notificó a los padres"
+}
+
+###
+
+### Obtener incidencia por ID
+GET {{baseUrl}}/api/incidences/5
+Authorization: Bearer {{token}}
+
+###
+
+### Actualizar una incidencia
+PUT {{baseUrl}}/api/incidences/6
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "busId": 1,
+  "routeId": 1,
+  "description": "Retraso por tráfico resuelto",
+  "severity": "MEDIA",
+  "status": "ACTIVO",
+  "reportedAt": "2024-09-15T07:30:00Z",
+  "resolvedAt": "2024-09-15T08:30:00Z",
+  "reportedBy": "Operador",
+  "actionsTaken": "Se ajustó el horario"
+}
+
+###
+
+### Eliminar una incidencia físicamente
+DELETE {{baseUrl}}/api/incidences/1
+Authorization: Bearer {{token}}
+
+###
+
+### Eliminar una incidencia lógicamente
+PATCH {{baseUrl}}/api/incidences/5/deactivate
+Authorization: Bearer {{token}}

@@ -1,0 +1,102 @@
+<div class="card p-6 md:p-8 w-full max-w-5xl mx-auto">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+    <div>
+      <p class="text-sm text-gray-500 mb-1">Registro de mantenimiento</p>
+      <h2 class="text-2xl font-bold text-blue-600 m-0">Crear mantenimiento</h2>
+    </div>
+    <button
+      pButton
+      type="button"
+      class="p-button p-component p-button-text text-sm"
+      (click)="cancel()"
+    >
+      Volver al listado
+    </button>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Bus *</label>
+        <select formControlName="busId" class="border rounded-md px-3 py-2 text-sm">
+          <option [ngValue]="null">Seleccione un bus</option>
+          <option *ngFor="let b of buses" [ngValue]="b.id">{{ b.plate }} ({{ b.id }})</option>
+        </select>
+        <small class="text-red-500" *ngIf="f['busId'].touched && f['busId'].invalid">El bus es obligatorio</small>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Tipo *</label>
+        <select formControlName="type" class="border rounded-md px-3 py-2 text-sm">
+          <option *ngFor="let t of typeOptions" [value]="t">{{ t }}</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-1 md:col-span-2 lg:col-span-3">
+        <label class="font-medium text-gray-700">Descripción *</label>
+        <textarea
+          formControlName="description"
+          rows="3"
+          class="border rounded-md px-3 py-2 text-sm"
+          placeholder="Describe el mantenimiento"
+        ></textarea>
+        <small class="text-red-500" *ngIf="f['description'].touched && f['description'].invalid">La descripción es obligatoria</small>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Costo</label>
+        <input type="number" formControlName="cost" class="border rounded-md px-3 py-2 text-sm" min="0" step="0.01" placeholder="Ej: 120.50" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Fecha *</label>
+        <input type="date" formControlName="performedAt" class="border rounded-md px-3 py-2 text-sm" />
+        <small class="text-red-500" *ngIf="f['performedAt'].touched && f['performedAt'].invalid">La fecha es obligatoria</small>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Próx. mantenimiento</label>
+        <input type="date" formControlName="nextDueDate" class="border rounded-md px-3 py-2 text-sm" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Mecánico</label>
+        <input type="text" formControlName="mechanic" class="border rounded-md px-3 py-2 text-sm" placeholder="Taller o mecánico" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Odómetro</label>
+        <input type="number" formControlName="odometer" class="border rounded-md px-3 py-2 text-sm" min="0" placeholder="Km" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Estado *</label>
+        <select formControlName="status" class="border rounded-md px-3 py-2 text-sm">
+          <option *ngFor="let s of statusOptions" [value]="s">{{ s }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="flex justify-end gap-3">
+      <button
+        pButton
+        type="button"
+        class="p-button p-component p-button-text"
+        (click)="cancel()"
+        [disabled]="saving"
+      >
+        Cancelar
+      </button>
+      <button
+        pButton
+        type="submit"
+        class="p-button p-component bg-blue-500 hover:bg-blue-600 text-white"
+        [disabled]="saving"
+      >
+        {{ saving ? 'Guardando...' : 'Crear mantenimiento' }}
+      </button>
+    </div>
+  </form>
+</div>
+
+<p-toast></p-toast>

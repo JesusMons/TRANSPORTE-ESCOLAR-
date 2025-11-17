@@ -1,0 +1,32 @@
+<div class="space-y-8 px-3 sm:px-4 md:px-6">
+  <div class="bg-white rounded-lg shadow p-6">
+    <h2 class="text-2xl font-bold text-blue-600 mb-4">Resumen operativo</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div
+        *ngFor="let card of cards"
+        class="rounded-lg border border-gray-100 p-4 shadow-sm"
+        [ngClass]="card.color"
+      >
+        <p class="text-sm text-gray-500">{{ card.description }}</p>
+        <p class="text-3xl font-bold my-1" [ngClass]="card.accent">{{ card.value }}</p>
+        <p class="text-base font-semibold text-gray-800">{{ card.title }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-lg shadow overflow-hidden w-full">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+      <h2 class="text-2xl font-bold text-blue-600 m-0">Mapa de operaciones</h2>
+      <p class="text-sm text-gray-500 m-0">Zona de cobertura y puntos de interés</p>
+    </div>
+    <div class="h-64 sm:h-72 md:h-80 lg:h-96">
+      <iframe
+        title="Mapa"
+        class="w-full h-full"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-72.950%2C11.480%2C-72.880%2C11.580&layer=mapnik&marker=11.544%2C-72.907"
+        allowfullscreen
+        loading="lazy"
+      ></iframe>
+    </div>
+  </div>
+</div>

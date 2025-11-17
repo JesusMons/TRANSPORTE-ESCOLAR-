@@ -1,0 +1,58 @@
+<div
+  class="flex min-h-screen flex-col items-stretch bg-gradient-to-b from-cyan-900 via-cyan-800 to-cyan-900 text-teal-50 shadow-lg transition-all duration-300 ease-out"
+  [ngClass]="collapsed ? 'w-16' : 'w-60'">
+  <a
+  class="mx-auto mt-4 flex items-center justify-center text-white transition-all duration-300"
+  [ngClass]="collapsed 
+    ? 'h-12 w-12 rounded-full bg-white/20 hover:bg-white/30' 
+    : 'h-32 w-32 rounded-2xl bg-transparent'"
+  [routerLink]="'/home'"
+  title="Ir a Home">
+
+  <img
+    src="logo3.png"
+    alt="Home"
+    class="object-cover transition-all duration-300"
+    [ngClass]="collapsed 
+      ? 'h-10 w-10 rounded-full' 
+      : 'w-50 md:w-28 lg:w-32 h-auto'" />
+</a>
+
+
+
+  <div class="flex flex-col gap-1 px-4 py-6" *ngIf="!collapsed">
+    <p class="text-xs font-semibold uppercase tracking-[0.35em] text-white/50">School</p>
+    <p class="text-lg font-semibold text-white">Transport</p>
+  </div>
+
+  <nav class="mt-4 flex flex-1 flex-col gap-2 px-2 pb-4">
+    <div
+      *ngFor="let item of menuItems; index as i"
+      class="group flex flex-col rounded-2xl px-2 py-1 text-sm font-medium text-white/70 transition hover:bg-white/20 hover:text-white"
+      [ngClass]="collapsed ? 'items-center justify-center' : 'items-stretch'">
+      <button
+        type="button"
+        (click)="toggleSection(i)"
+        class="flex w-full items-center gap-3 rounded-2xl px-2 py-2"
+        [title]="item.label"
+        [ngClass]="collapsed ? 'justify-center' : 'justify-start'">
+        <i [class]="item.icon + ' text-base'"></i>
+        <span *ngIf="!collapsed">{{ item.label }}</span>
+        <i
+          *ngIf="!collapsed && item.children?.length"
+          class="pi ml-auto"
+          [ngClass]="expandedIndex === i ? 'pi-chevron-up' : 'pi-chevron-down'"></i>
+      </button>
+      <div
+        *ngIf="!collapsed && item.children?.length && expandedIndex === i"
+        class="ml-8 mt-1 flex flex-col gap-1">
+        <a
+          *ngFor="let child of item.children"
+          [routerLink]="child.routerLink"
+          class="rounded-xl px-3 py-1 text-xs text-white/70 transition hover:bg-white/20 hover:text-white">
+          {{ child.label }}
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>

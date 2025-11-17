@@ -1,0 +1,171 @@
+<div class="card p-6 md:p-8 w-full max-w-11 xl:max-w-full mx-auto">
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+    <h2 class="m-0 text-2xl font-bold text-blue-600">Asistencias</h2>
+    <button
+      pButton
+      type="button"
+      class="p-button p-component bg-blue-500 hover:bg-blue-600 text-white rounded-md px-4 py-2"
+      icon="pi pi-plus"
+      label="Nueva Asistencia"
+      [routerLink]="['/attendance/new']"
+    >
+    </button>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-3 mb-4 text-sm">
+    <div class="flex items-center gap-2">
+      <label class="font-semibold text-gray-700">Estado</label>
+      <select
+        class="border rounded-md px-2 py-1 text-sm"
+        [(ngModel)]="statusFilter"
+        (ngModelChange)="applyFilters()"
+      >
+        <option value="ACTIVO">Activos</option>
+        <option value="INACTIVO">Inactivos</option>
+        <option value="ALL">Todos</option>
+      </select>
+    </div>
+    <div class="flex items-center gap-2">
+      <label class="font-semibold text-gray-700">Estudiante</label>
+      <input
+        type="text"
+        class="border rounded-md px-2 py-1 text-sm"
+        placeholder="Buscar estudiante"
+        [(ngModel)]="studentFilter"
+        (ngModelChange)="applyFilters()"
+      />
+    </div>
+    <div class="flex items-center gap-2">
+      <label class="font-semibold text-gray-700">Ruta</label>
+      <input
+        type="text"
+        class="border rounded-md px-2 py-1 text-sm"
+        placeholder="Buscar ruta"
+        [(ngModel)]="routeFilter"
+        (ngModelChange)="applyFilters()"
+      />
+    </div>
+    <button
+      type="button"
+      class="p-button p-component p-button-text text-sm ml-auto"
+      (click)="resetFilters()"
+    >
+      Limpiar filtros
+    </button>
+  </div>
+
+  <div class="min-h-[500px]">
+    <p-table
+      [value]="filteredAssistances"
+      [loading]="loading"
+      stripedRows
+      [tableStyle]="{ 'min-width': '64rem' }"
+      tableStyleClass="w-full text-sm"
+      [paginator]="true"
+      [rows]="6"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+      [rowHover]="true"
+      responsiveLayout="scroll"
+      [scrollable]="false"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th class="text-left px-4 py-3 text-sm font-semibold text-gray-700">ID</th>
+          <th class="text-left px-4 py-3 text-sm font-semibold text-gray-700">Estudiante</th>
+          <th class="text-left px-4 py-3 text-sm font-semibold text-gray-700">Ruta</th>
+          <th class="text-left px-4 py-3 text-sm font-semibold text-gray-700">Bus</th>
+          <th class="text-left px-4 py-3 text-sm font-semibold text-gray-700">Fecha</th>
+          <th class="text-left px-4 py-3 text-sm font-semibold text-gray-700">Hora</th>
+          <th class="text-center px-4 py-3 text-sm font-semibold text-gray-700">Estado</th>
+          <th class="text-center px-4 py-3 text-sm font-semibold text-gray-700 w-32">Acciones</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-asst>
+        <tr [ngClass]="rowClass(asst)" class="hover:bg-slate-50 transition-colors">
+          <td class="px-4 py-3 text-sm text-gray-800">{{ asst.id }}</td>
+          <td class="px-4 py-3 text-sm text-gray-800">{{ studentLabel(asst) }}</td>
+          <td class="px-4 py-3 text-sm text-gray-800">{{ routeLabel(asst) }}</td>
+          <td class="px-4 py-3 text-sm text-gray-800">{{ busLabel(asst) }}</td>
+          <td class="px-4 py-3 text-sm text-gray-800">{{ asst.date | date:'mediumDate' }}</td>
+          <td class="px-4 py-3 text-sm text-gray-800">{{ asst.time }}</td>
+          <td class="px-4 py-3 text-sm text-center">
+            <p-badge
+              [value]="asst.status"
+              [severity]="stockSeverity(asst)"
+              class="min-w-[86px] justify-center"
+            ></p-badge>
+          </td>
+          <td class="text-center px-4 py-3 w-32">
+            <div class="flex justify-center gap-2 sm:gap-3">
+              <button
+                pButton
+                type="button"
+                icon="pi pi-eye"
+                class="p-button-rounded p-button-text p-button-info"
+                (click)="openDetails(asst)"
+                pTooltip="Ver detalles"
+              ></button>
+              <button
+                pButton
+                type="button"
+                icon="pi pi-pencil"
+                class="p-button-rounded p-button-text p-button-warning"
+                [routerLink]="['/attendance/edit', asst.id]"
+                pTooltip="Editar"
+              ></button>
+              <button
+                pButton
+                type="button"
+                icon="pi pi-trash"
+                class="p-button-rounded p-button-text p-button-danger"
+                (click)="deleteAssistance(asst)"
+                pTooltip="Eliminar"
+              ></button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
+
+<p-dialog
+  header="Detalle de la Asistencia"
+  [(visible)]="showDetails"
+  [modal]="true"
+  [dismissableMask]="true"
+  [closeOnEscape]="true"
+  [style]="{ width: '540px' }"
+  [breakpoints]="{ '640px': '100vw' }"
+>
+  <ng-container *ngIf="selectedAssistance as a">
+    <div class="space-y-3 text-sm text-gray-800">
+      <div class="grid grid-cols-2 gap-3">
+        <div class="font-semibold text-gray-600">ID:</div>
+        <div>{{ a.id }}</div>
+        <div class="font-semibold text-gray-600">Estudiante:</div>
+        <div>{{ studentLabel(a) }}</div>
+        <div class="font-semibold text-gray-600">Ruta:</div>
+        <div>{{ routeLabel(a) }}</div>
+        <div class="font-semibold text-gray-600">Bus:</div>
+        <div>{{ busLabel(a) }}</div>
+        <div class="font-semibold text-gray-600">Fecha:</div>
+        <div>{{ a.date | date:'mediumDate' }}</div>
+        <div class="font-semibold text-gray-600">Hora:</div>
+        <div>{{ a.time }}</div>
+        <div class="font-semibold text-gray-600">Estado:</div>
+        <div>
+          <p-badge
+            [value]="a.status"
+            [severity]="stockSeverity(a)"
+            class="min-w-[86px] justify-center"
+          ></p-badge>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</p-dialog>
+
+<p-confirmDialog></p-confirmDialog>
+<p-toast></p-toast>

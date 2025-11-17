@@ -1,0 +1,123 @@
+<div class="card p-6 md:p-8 w-full max-w-5xl mx-auto">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+    <div>
+      <p class="text-sm text-gray-500 mb-1">Registro de estudiante</p>
+      <h2 class="text-2xl font-bold text-blue-600 m-0">Crear estudiante</h2>
+    </div>
+    <button
+      pButton
+      type="button"
+      class="p-button p-component p-button-text text-sm"
+      (click)="cancel()"
+    >
+      Volver al listado
+    </button>
+  </div>
+
+  <form [formGroup]="studentForm" (ngSubmit)="onSubmit()" class="space-y-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Nombre *</label>
+        <input type="text" formControlName="name" class="border rounded-md px-3 py-2 text-sm" placeholder="Nombres" />
+        <small class="text-red-500" *ngIf="f['name'].touched && f['name'].invalid">El nombre es obligatorio</small>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Apellido *</label>
+        <input type="text" formControlName="lastName" class="border rounded-md px-3 py-2 text-sm" placeholder="Apellidos" />
+        <small class="text-red-500" *ngIf="f['lastName'].touched && f['lastName'].invalid">El apellido es obligatorio</small>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Documento *</label>
+        <input type="text" formControlName="document" class="border rounded-md px-3 py-2 text-sm" placeholder="Documento" />
+        <small class="text-red-500" *ngIf="f['document'].touched && f['document'].invalid">El documento es obligatorio</small>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Acudiente</label>
+        <select formControlName="guardianId" class="border rounded-md px-3 py-2 text-sm">
+          <option [ngValue]="null">Seleccione</option>
+          <option *ngFor="let g of guardians" [ngValue]="g.id">{{ g.firstName }} {{ g.lastName }} ({{ g.id }})</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Grado</label>
+        <input type="number" formControlName="grade" class="border rounded-md px-3 py-2 text-sm" min="0" placeholder="Ej: 5" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Fecha de nacimiento</label>
+        <input type="date" formControlName="birthdate" class="border rounded-md px-3 py-2 text-sm" />
+      </div>
+
+      <div class="flex flex-col gap-1 md:col-span-2">
+        <label class="font-medium text-gray-700">Dirección</label>
+        <input type="text" formControlName="address" class="border rounded-md px-3 py-2 text-sm" placeholder="Dirección" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Teléfono</label>
+        <input type="text" formControlName="phone" class="border rounded-md px-3 py-2 text-sm" placeholder="Teléfono" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Teléfono acudiente</label>
+        <input type="text" formControlName="guardianPhone" class="border rounded-md px-3 py-2 text-sm" placeholder="Teléfono acudiente" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Email</label>
+        <input type="email" formControlName="email" class="border rounded-md px-3 py-2 text-sm" placeholder="Email" />
+      </div>
+
+      <div class="flex flex-col gap-1 md:col-span-2 lg:col-span-2">
+        <label class="font-medium text-gray-700">Alergias (separadas por coma)</label>
+        <input type="text" formControlName="allergies" class="border rounded-md px-3 py-2 text-sm" placeholder="Ej: mani, gluten" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Contacto emergencia - Nombre</label>
+        <input type="text" formControlName="emergencyName" class="border rounded-md px-3 py-2 text-sm" placeholder="Nombre" />
+      </div>
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Contacto emergencia - Teléfono</label>
+        <input type="text" formControlName="emergencyPhone" class="border rounded-md px-3 py-2 text-sm" placeholder="Teléfono" />
+      </div>
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Contacto emergencia - Relación</label>
+        <input type="text" formControlName="emergencyRelationship" class="border rounded-md px-3 py-2 text-sm" placeholder="Relación" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Estado *</label>
+        <select formControlName="status" class="border rounded-md px-3 py-2 text-sm">
+          <option *ngFor="let status of statusOptions" [value]="status">{{ status }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="flex justify-end gap-3">
+      <button
+        pButton
+        type="button"
+        class="p-button p-component p-button-text"
+        (click)="cancel()"
+        [disabled]="saving"
+      >
+        Cancelar
+      </button>
+      <button
+        pButton
+        type="submit"
+        class="p-button p-component bg-blue-500 hover:bg-blue-600 text-white"
+        [disabled]="saving"
+      >
+        {{ saving ? 'Guardando...' : 'Crear estudiante' }}
+      </button>
+    </div>
+  </form>
+</div>
+
+<p-toast></p-toast>
