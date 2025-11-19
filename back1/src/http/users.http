@@ -1,6 +1,5 @@
 @baseUrl = http://localhost:4000
-@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OSwiaWF0IjoxNzYyODIzNzU0LCJleHAiOjE3NjI4MjQ5NTR9.YuaOl9sTCCZ6UOa4gMWRXafvMt80ZNxnUkvg87NJyUE
-
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NywiaWF0IjoxNzYzNDAxMDEyLCJleHAiOjE3NjM0MDIyMTJ9.fh8S_61yJjLq3IJYXurVI35FVNjEhadSyQxi34PDjqU
 ### ================== USUARIOS ==================
 
 ### Listar usuarios

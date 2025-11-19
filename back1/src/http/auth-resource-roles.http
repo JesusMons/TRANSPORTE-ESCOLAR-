@@ -1,5 +1,7 @@
 @baseUrl = http://localhost:4000
-@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NywiaWF0IjoxNzYwNDEyMzg5LCJleHAiOjE3NjA0MTM1ODl9.b87QxD81bJ9wGUvYz_hZx1OhmKkTjLlI7h5jEqjo1mQ
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzYzNDA1NjQ2LCJleHAiOjE3NjM0MDY4NDZ9.YOyKJzABxeIPP2R9EZs3C51C1FAsoXmLA7A7fzfvR5M
+
+
 
 ### ================== ASIGNACIÓN ROL-RECURSO ==================
 
@@ -22,31 +24,31 @@ Content-Type: application/json
 
 ###
 
-### Obtener asignación rol-recurso por ID
-GET {{baseUrl}}/api/auth/resource-roles/4
+### Obtener asignación rol-recurso por IDñ
+GET {{baseUrl}}/api/auth/resource-roles/340
 Authorization: Bearer {{token}}
 
 ###
 
 ### Actualizar una asignación rol-recurso
-PUT {{baseUrl}}/api/auth/resource-roles/1
+PUT {{baseUrl}}/api/auth/resource-roles/340
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "resource_id": 2,
-  "role_id": 1,
+  "resource_id": 44,
+  "role_id": 8,
   "status": "ACTIVO"
 }
 
 ###
 
 ### Eliminar una asignación físicamente
-DELETE {{baseUrl}}/api/auth/resource-roles/1
+DELETE {{baseUrl}}/api/auth/resource-roles/340
 Authorization: Bearer {{token}}
 
 ###
 
 ### Eliminar una asignación lógicamente
-PATCH {{baseUrl}}/api/auth/resource-roles/1/deactivate
+PATCH {{baseUrl}}/api/auth/resource-roles/340/deactivate
 Authorization: Bearer {{token}}

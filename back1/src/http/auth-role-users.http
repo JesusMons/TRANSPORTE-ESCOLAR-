@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:4000
-@token =
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzYzNDA0MTgyLCJleHAiOjE3NjM0MDUzODJ9.E_miTR9zMBj9sCC4dRZ_xyAoplvwzGDPxabj2Ci9YYY
 
 ### ================== ASIGNACIÓN USUARIO-ROL ==================
 
@@ -15,38 +15,38 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "role_id": 1,
-  "user_id": 1,
+  "role_id": 7,
+  "user_id": 18,
   "status": "ACTIVO"
 }
 
 ###
 
 ### Obtener asignación por ID
-GET {{baseUrl}}/api/auth/role-users/1
+GET {{baseUrl}}/api/auth/role-users/13
 Authorization: Bearer {{token}}
 
 ###
 
 ### Actualizar una asignación usuario-rol
-PUT {{baseUrl}}/api/auth/role-users/1
+PUT {{baseUrl}}/api/auth/role-users/13
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "role_id": 2,
-  "user_id": 1,
+  "role_id": 6,
+  "user_id": 18,
   "status": "ACTIVO"
 }
 
 ###
 
 ### Eliminar asignación físicamente
-DELETE {{baseUrl}}/api/auth/role-users/1
+DELETE {{baseUrl}}/api/auth/role-users/13
 Authorization: Bearer {{token}}
 
 ###
 
 ### Eliminar asignación lógicamente
-PATCH {{baseUrl}}/api/auth/role-users/1/deactivate
+PATCH {{baseUrl}}/api/auth/role-users/13/deactivate
 Authorization: Bearer {{token}}

@@ -1,5 +1,6 @@
 @baseUrl = http://localhost:4000
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImlhdCI6MTc2MDQxNDEyNywiZXhwIjoxNzYwNDE1MzI3fQ.R0DdlyIEX_dvibar7e4whMJJ_cmVlpzT4-Vu1sV3L7k
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzYzNDI5MDgyLCJleHAiOjE3NjM0MzAyODJ9.wS75zd55j12nNsjZDBkM4uoMKMAfHfprYAE6iCjidGI
+
 ### ================== INCIDENCIAS ==================
 
 ### Obtener todas las incidencias
@@ -52,7 +53,7 @@ Content-Type: application/json
 ###
 
 ### Eliminar una incidencia físicamente
-DELETE {{baseUrl}}/api/incidences/1
+DELETE {{baseUrl}}/api/incidences/8
 Authorization: Bearer {{token}}
 
 ###

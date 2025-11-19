@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:4000
-@token =
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzYzNDI4ODY0LCJleHAiOjE3NjM0MzAwNjR9.9UFfHmSpBVh54iyouSsJOSCPFdnjTHs1xwgnpou0w74
 
 ### ================== TUTORES ==================
 
@@ -17,9 +17,9 @@ Content-Type: application/json
 {
   "firstName": "Maria",
   "lastName": "Lopez",
-  "document": "87655321",
+  "document": "876523232321",
   "phone": "555-8888",
-  "email": "mariaa.loper@example.com",
+  "email": "mariasaaa.losdsper@example.com",
   "relationship": "Madre",
   "address": "Calle Secundaria 456",
   "status": "ACTIVO"
@@ -52,13 +52,13 @@ Content-Type: application/json
 ###
 
 ### Eliminar un tutor físicamente
-DELETE {{baseUrl}}/api/guardians/1
+DELETE {{baseUrl}}/api/guardians/16
 Authorization: Bearer {{token}}
 
 ###
 
 ### Eliminar un tutor lógicamente
-PATCH {{baseUrl}}/api/guardians/1/deactivate
+PATCH {{baseUrl}}/api/guardians/16/deactivate
 Authorization: Bearer {{token}}
 
 ### Cambio de contraseña 

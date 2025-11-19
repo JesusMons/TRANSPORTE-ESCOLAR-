@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:4000
-@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTEsImlhdCI6MTc2MDQxNTA1NiwiZXhwIjoxNzYwNDE2MjU2fQ.5zVdqGpMhaiH4IjeqZ0mfxuj9rrcLWYdpSLfNx30AfM
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzYzNDMxMTAwLCJleHAiOjE3NjM0MzIzMDB9.txIvEtnGyLsF4nN7TNnPEFFSC70kpyfFVhPuqt1fRko
 
 ### ================== PARADAS ==================
 
@@ -46,7 +46,7 @@ Content-Type: application/json
 ###
 
 ### Eliminar una parada físicamente
-DELETE {{baseUrl}}/api/stops/1
+DELETE {{baseUrl}}/api/stops/13
 Authorization: Bearer {{token}}
 
 ###

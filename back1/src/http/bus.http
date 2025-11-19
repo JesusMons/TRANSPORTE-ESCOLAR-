@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:4000
-@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImlhdCI6MTc2MDQxNDEyNywiZXhwIjoxNzYwNDE1MzI3fQ.R0DdlyIEX_dvibar7e4whMJJ_cmVlpzT4-Vu1sV3L7k
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzYzNDI2NjE0LCJleHAiOjE3NjM0Mjc4MTR9.2hT7H0dHtUtGbkfwcACxkLhyXvJvg2cghOqQ3Z8cYAY
 
 ### ================== BUSES ==================
 
@@ -58,11 +58,11 @@ Content-Type: application/json
 ###
 
 ### Eliminar un bus físicamente
-DELETE {{baseUrl}}/api/buses/1
+DELETE {{baseUrl}}/api/buses/9
 Authorization: Bearer {{token}}
 
 ###
 
 ### Eliminar un bus lógicamente
-PATCH {{baseUrl}}/api/buses/7/deactivate
+PATCH {{baseUrl}}/api/buses/9/deactivate
 Authorization: Bearer {{token}}

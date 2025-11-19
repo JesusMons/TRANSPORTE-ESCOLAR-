@@ -1,5 +1,9 @@
 @baseUrl = http://localhost:4000
-@token =
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzYzNDAyOTQxLCJleHAiOjE3NjM0MDQxNDF9.FaQ4wjf3-Y5rgo448FeBkO86emO8EREUNPzqTb-0_mg
+
+
+
+
 
 ### ================== ROLES (ADMIN) ==================
 
@@ -15,20 +19,20 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "name": "Administrador",
+  "name": "Prueaba Role",
   "status": "ACTIVO"
 }
 
 ###
 
 ### Obtener rol por ID
-GET {{baseUrl}}/api/auth/roles/1
+GET {{baseUrl}}/api/auth/roles/5
 Authorization: Bearer {{token}}
 
 ###
 
 ### Actualizar un rol
-PUT {{baseUrl}}/api/auth/roles/1
+PUT {{baseUrl}}/api/auth/roles/11
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
@@ -40,11 +44,11 @@ Content-Type: application/json
 ###
 
 ### Eliminar un rol físicamente
-DELETE {{baseUrl}}/api/auth/roles/1
+DELETE {{baseUrl}}/api/auth/roles/11
 Authorization: Bearer {{token}}
 
 ###
 
 ### Eliminar un rol lógicamente
-PATCH {{baseUrl}}/api/auth/roles/1/deactivate
+PATCH {{baseUrl}}/api/auth/roles/11/deactivate
 Authorization: Bearer {{token}}

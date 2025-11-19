@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:4000
-@token =
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzYzNDI1MjkwLCJleHAiOjE3NjM0MjY0OTB9.0Yv9Jik6wuwoGWbxpgSPqUkU0J77fmhUIEd1v04IfC4
 
 ### Obtener todas las asistencias
 GET {{baseUrl}}/api/assistances
@@ -46,11 +46,11 @@ Content-Type: application/json
 ###
 
 ### Eliminar una asistencia físicamente
-DELETE {{baseUrl}}/api/assistances/1
+DELETE {{baseUrl}}/api/assistances/23
 Authorization: Bearer {{token}}
 
 ###
 
 ### Eliminar una asistencia lógicamente
-PATCH {{baseUrl}}/api/assistances/21/deactivate
+PATCH {{baseUrl}}/api/assistances/23/deactivate
 Authorization: Bearer {{token}}

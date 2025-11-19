@@ -1,5 +1,7 @@
 @baseUrl = http://localhost:4000
-@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OSwiaWF0IjoxNzYwNDEzOTQ0LCJleHAiOjE3NjA0MTUxNDR9.hYfP2X9LWhO9L-kpiU30EP2Xb4ww8JeXzopgCvH9Uv4
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzYzNDI5MDgyLCJleHAiOjE3NjM0MzAyODJ9.wS75zd55j12nNsjZDBkM4uoMKMAfHfprYAE6iCjidGI
+
+
 
 ### ================== MANTENIMIENTOS ==================
 

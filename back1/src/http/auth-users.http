@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:4000
-@token =
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzYzNDAyOTQxLCJleHAiOjE3NjM0MDQxNDF9.FaQ4wjf3-Y5rgo448FeBkO86emO8EREUNPzqTb-0_mg
 
 ### ================== USUARIOS (ADMIN) ==================
 
@@ -25,13 +25,13 @@ Content-Type: application/json
 ###
 
 ### Obtener usuario por ID
-GET {{baseUrl}}/api/auth/users/1
+GET {{baseUrl}}/api/auth/users/27
 Authorization: Bearer {{token}}
 
 ###
 
 ### Actualizar un usuario
-PUT {{baseUrl}}/api/auth/users/1
+PUT {{baseUrl}}/api/auth/users/27
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
@@ -46,11 +46,11 @@ Content-Type: application/json
 ###
 
 ### Eliminar un usuario físicamente
-DELETE {{baseUrl}}/api/auth/users/1
+DELETE {{baseUrl}}/api/auth/users/27
 Authorization: Bearer {{token}}
 
 ###
 
 ### Eliminar un usuario lógicamente
-PATCH {{baseUrl}}/api/auth/users/1/deactivate
+PATCH {{baseUrl}}/api/auth/users/27/deactivate
 Authorization: Bearer {{token}}

@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:4000
-@token = 
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzYzNDI4NDc0LCJleHAiOjE3NjM0Mjk2NzR9.Awx_Qy2i8I1liuRq2QLoIRdT89agHptpxgBwziTH3zU
 
 ### Obtener todos los conductores
 GET {{baseUrl}}/api/drivers
@@ -16,7 +16,7 @@ Content-Type: application/json
   "name": "Juan ksjdkahd",
   "document": "123988",
   "phone": "555-1234",
-  "email": "juan.ksjdkahd@example.com",
+  "email": "juan.ksjdasaskahd@example.com",
   "address": "Av. Principal 123",
   "typeLicence": "B",
   "licenceExpiry": "2026-01-01",
@@ -56,13 +56,13 @@ Content-Type: application/json
 ###
 
 ### Eliminar un conductor físicamente
-DELETE {{baseUrl}}/api/drivers/10
+DELETE {{baseUrl}}/api/drivers/13
 Authorization: Bearer {{token}}
 
 ###
 
 ### Eliminar un conductor lógicamente
-PATCH {{baseUrl}}/api/drivers/10/deactivate
+PATCH {{baseUrl}}/api/drivers/13/deactivate
 Authorization: Bearer {{token}}
 
 ### Cambio de contraseña 

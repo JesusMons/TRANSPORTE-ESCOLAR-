@@ -7,9 +7,9 @@ POST {{baseUrl}}/api/register
 Content-Type: application/json
 
 {
-  "username": "ua",
-  "email": "ua@uniguajira.com",
-  "password": "6640",
+  "username": "prueba",
+  "email": "prueba@uniguajira.com",
+  "password": "123456789",
   "status": "ACTIVO",
   "avatar": "https://example.com/avatar.png"
 }
@@ -21,8 +21,8 @@ POST {{baseUrl}}/api/login
 Content-Type: application/json
 
 {
-  "email": "supervisor@uniguajira.com",
-  "password": "123456789"
+  "email": "admin@uniguajira.com",
+  "password": "12345678"
 }
 
 ###
@@ -32,7 +32,7 @@ POST {{baseUrl}}/api/auth/refresh
 Content-Type: application/json
 
 {
-  "refreshToken": ""
+  "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzYzNDI5MDgyLCJleHAiOjE3NjM0NTQyODJ9.4CFKO5l4LonTsMhIzdHZs_TIt7sAwtQl1_VSfJNDSTo"
 }
 
 

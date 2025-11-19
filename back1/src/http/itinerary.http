@@ -1,5 +1,6 @@
 @baseUrl = http://localhost:4000
-@token =
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzYzNDI5MDgyLCJleHAiOjE3NjM0MzAyODJ9.wS75zd55j12nNsjZDBkM4uoMKMAfHfprYAE6iCjidGI
+
 
 ### ================== ITINERARIOS ==================
 

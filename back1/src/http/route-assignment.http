@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:4000
-@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYwMzA2MzI5LCJleHAiOjE3NjAzMDc1Mjl9.0rEszTwlUiKtYygWC48CLtKydJYqRJKq7xfeJjcHbNA
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzYzNDMxMTAwLCJleHAiOjE3NjM0MzIzMDB9.txIvEtnGyLsF4nN7TNnPEFFSC70kpyfFVhPuqt1fRko
 
 ### ================== ASIGNACIONES DE RUTA ==================
 
@@ -48,7 +48,7 @@ Content-Type: application/json
 ###
 
 ### Eliminar una asignación físicamente
-DELETE {{baseUrl}}/api/route-assignments/4
+DELETE {{baseUrl}}/api/route-assignments/6
 Authorization: Bearer {{token}}
 
 ###

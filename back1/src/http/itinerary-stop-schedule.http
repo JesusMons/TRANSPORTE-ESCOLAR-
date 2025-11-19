@@ -1,5 +1,8 @@
 @baseUrl = http://localhost:4000
-@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzYzMjY3NDU5LCJleHAiOjE3NjMyNjg2NTl9.a-bSKwLfvClOXxcXcUhZO5drXhE8dTW1yMphXbMZwok
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzYzNDI5MDgyLCJleHAiOjE3NjM0MzAyODJ9.wS75zd55j12nNsjZDBkM4uoMKMAfHfprYAE6iCjidGI
+
+
+
 ### ================== ITINERARY STOP SCHEDULE ==================
 
 ### Obtener todos los horarios de paradas
@@ -14,8 +17,8 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "itineraryId": 1,
-  "stopId": 1,
+  "itineraryId": 6,
+  "stopId": 4,
   "scheduledTime": "07:15:00",
   "status": "ACTIVO"
 }
@@ -41,7 +44,7 @@ Content-Type: application/json
 ###
 
 ### Eliminar físicamente un horario
-DELETE {{baseUrl}}/api/itinerary-stop-schedules/1/1
+DELETE {{baseUrl}}/api/itinerary-stop-schedules/8/11
 Authorization: Bearer {{token}}
 
 ###

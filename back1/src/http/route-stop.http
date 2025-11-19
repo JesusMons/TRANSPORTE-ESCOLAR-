@@ -1,5 +1,6 @@
 @baseUrl = http://localhost:4000
-@token =
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzYzNDMxMTAwLCJleHAiOjE3NjM0MzIzMDB9.txIvEtnGyLsF4nN7TNnPEFFSC70kpyfFVhPuqt1fRko
+
 ### ================== PARADAS DE RUTA ==================
 
 ### Obtener todas las paradas asignadas
